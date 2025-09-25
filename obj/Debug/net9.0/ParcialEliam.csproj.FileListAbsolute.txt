@@ -1,0 +1,14 @@
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\bin\Debug\net9.0\ParcialEliam.exe
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\bin\Debug\net9.0\ParcialEliam.deps.json
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\bin\Debug\net9.0\ParcialEliam.runtimeconfig.json
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\bin\Debug\net9.0\ParcialEliam.dll
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\bin\Debug\net9.0\ParcialEliam.pdb
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.AssemblyInfoInputs.cache
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.AssemblyInfo.cs
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.csproj.CoreCompileInputs.cache
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.dll
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\refint\ParcialEliam.dll
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.pdb
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ParcialEliam.genruntimeconfig.cache
+C:\Users\eliam\Desktop\PARCIALELIAM\ParcialEliam\obj\Debug\net9.0\ref\ParcialEliam.dll
