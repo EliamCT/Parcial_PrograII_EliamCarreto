@@ -161,7 +161,12 @@ namespace ParcialEliam
                 Console.WriteLine("13. Eliminar curso");
                 Console.WriteLine("0. Salir");
                 Console.Write("Seleccione una opción: ");
-                opcion = int.Parse(Console.ReadLine() ?? "0");
+
+                if (!int.TryParse(Console.ReadLine(), out opcion))
+                {
+                    Console.WriteLine("Opción inválida, intente de nuevo.");
+                    opcion = -1;
+                }
 
                 switch (opcion)
                 {
@@ -178,6 +183,8 @@ namespace ParcialEliam
                     case 11: EliminarProfesor(); break;
                     case 12: EliminarEstudiante(); break;
                     case 13: EliminarCurso(); break;
+                    case 0: Console.WriteLine("Saliendo del sistema..."); break;
+                    default: Console.WriteLine("Opción inválida, intente de nuevo."); break;
                 }
 
             } while (opcion != 0);
@@ -281,12 +288,20 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un curso:");
             for (int i = 0; i < cursos.Count; i++)
                 Console.WriteLine($"{i}. {cursos[i].Nombre}");
-            int idxCurso = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idxCurso) || idxCurso < 0 || idxCurso >= cursos.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             Console.WriteLine("Seleccione un profesor:");
             for (int i = 0; i < profesores.Count; i++)
                 Console.WriteLine($"{i}. {profesores[i].Nombre}");
-            int idxProf = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idxProf) || idxProf < 0 || idxProf >= profesores.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             cursos[idxCurso].AsignarProfesor(profesores[idxProf]);
             Console.WriteLine("Profesor asignado con éxito!");
@@ -303,12 +318,20 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un curso:");
             for (int i = 0; i < cursos.Count; i++)
                 Console.WriteLine($"{i}. {cursos[i].Nombre}");
-            int idxCurso = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idxCurso) || idxCurso < 0 || idxCurso >= cursos.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             Console.WriteLine("Seleccione un estudiante:");
             for (int i = 0; i < estudiantes.Count; i++)
                 Console.WriteLine($"{i}. {estudiantes[i].Nombre}");
-            int idxEst = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idxEst) || idxEst < 0 || idxEst >= estudiantes.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             cursos[idxCurso].AgregarEstudiante(estudiantes[idxEst]);
             Console.WriteLine("Estudiante agregado con éxito!");
@@ -325,7 +348,11 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un curso:");
             for (int i = 0; i < cursos.Count; i++)
                 Console.WriteLine($"{i}. {cursos[i].Nombre}");
-            int idxCurso = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idxCurso) || idxCurso < 0 || idxCurso >= cursos.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             Curso curso = cursos[idxCurso];
 
@@ -338,10 +365,18 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un estudiante:");
             for (int i = 0; i < curso.Estudiantes.Count; i++)
                 Console.WriteLine($"{i}. {curso.Estudiantes[i].Nombre}");
-            int idxEst = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idxEst) || idxEst < 0 || idxEst >= curso.Estudiantes.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             Console.Write("Ingrese la nota: ");
-            float nota = float.Parse(Console.ReadLine());
+            if (!float.TryParse(Console.ReadLine(), out float nota))
+            {
+                Console.WriteLine("Nota inválida.");
+                return;
+            }
 
             curso.RegistrarNota(curso.Estudiantes[idxEst], nota);
             Console.WriteLine("Nota registrada con éxito!");
@@ -358,7 +393,11 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un curso:");
             for (int i = 0; i < cursos.Count; i++)
                 Console.WriteLine($"{i}. {cursos[i].Nombre}");
-            int idx = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idx) || idx < 0 || idx >= cursos.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
 
             cursos[idx].MostrarInformacion();
         }
@@ -393,7 +432,11 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un profesor para eliminar:");
             for (int i = 0; i < profesores.Count; i++)
                 Console.WriteLine($"{i}. {profesores[i].Nombre}");
-            int idx = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idx) || idx < 0 || idx >= profesores.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
             profesores.RemoveAt(idx);
             Console.WriteLine("Profesor eliminado!");
         }
@@ -404,7 +447,11 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un estudiante para eliminar:");
             for (int i = 0; i < estudiantes.Count; i++)
                 Console.WriteLine($"{i}. {estudiantes[i].Nombre}");
-            int idx = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idx) || idx < 0 || idx >= estudiantes.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
             estudiantes.RemoveAt(idx);
             Console.WriteLine("Estudiante eliminado!");
         }
@@ -415,7 +462,11 @@ namespace ParcialEliam
             Console.WriteLine("Seleccione un curso para eliminar:");
             for (int i = 0; i < cursos.Count; i++)
                 Console.WriteLine($"{i}. {cursos[i].Nombre}");
-            int idx = int.Parse(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int idx) || idx < 0 || idx >= cursos.Count)
+            {
+                Console.WriteLine("Opción inválida.");
+                return;
+            }
             cursos.RemoveAt(idx);
             Console.WriteLine("Curso eliminado!");
         }
